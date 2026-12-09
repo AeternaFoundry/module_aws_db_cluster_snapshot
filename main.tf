@@ -7,5 +7,12 @@ resource "aws_db_cluster_snapshot" "db_cluster_snapshots" {
   shared_accounts                = each.value.shared_accounts
   tags                           = each.value.tags
   tags_all                       = each.value.tags_all
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+    }
+  }
 }
 
